@@ -1,0 +1,4 @@
+import { z } from "zod";
+
+export const objectIdSchema = z.string().regex(/^[a-f\d]{24}$/i, "Id inválido");
+export const idParamsSchema = z.object({ id: objectIdSchema });
