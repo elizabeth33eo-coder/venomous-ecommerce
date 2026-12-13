@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/main.ts",
     "build": "tsc",
-    "start": "node dist/main.s",
+    "start": "node dist/main.js",
     "seed:admin": "tsx src/scripts/seedAdmin.ts"
   },
   "keywords": [],
