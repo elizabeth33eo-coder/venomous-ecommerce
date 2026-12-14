@@ -25,7 +25,7 @@ const PRODUCTS: SeedProduct[] = [
     price: 25000,
     category: "Corsets",
     stock: 12,
-    imageUrl: "/images/corset-hebillas.jpg",
+    imageUrl:  "/images/corset-hebillas.jpg",
   },
   {
     name: "Choker O ring simple",
@@ -34,7 +34,7 @@ const PRODUCTS: SeedProduct[] = [
     price: 10000,
     category: "Chokers",
     stock: 30,
-    imageUrl: "/images/choker-oring.jpg",
+    imageUrl: "/images/choker-oring-01.jpg",
   },
   {
     name: "Arnés de Pecho Pentagrama",
@@ -43,7 +43,7 @@ const PRODUCTS: SeedProduct[] = [
     price: 28000,
     category: "Arneses",
     stock: 8,
-    imageUrl: "/images/arnes-pentagrama.jpg",
+    imageUrl: "/images/arnes-pentagrama-01.webp",
   },
   {
     name: "Muñequera con cuatro argollas",
@@ -52,7 +52,7 @@ const PRODUCTS: SeedProduct[] = [
     price: 9800,
     category: "Muñequeras",
     stock: 20,
-    imageUrl: "/images/muñequera-cuadruple.jpg",
+    imageUrl: "/images/muñequera-cuadruple-01.webp",
   },
   {
     name: "Muñequera acordonada",
@@ -60,7 +60,7 @@ const PRODUCTS: SeedProduct[] = [
     price: 9800,
     category: "Muñequeras",
     stock: 20,
-    imageUrl: "/images/muñequera-cordones.jpg",
+    imageUrl: "/images/muñequera-cordones.png",
   },
   {
     name: "Arnés de pecho simple",
@@ -87,7 +87,7 @@ const PRODUCTS: SeedProduct[] = [
     price: 18000,
     category: "Corsets",
     stock: 8,
-    imageUrl: "/images/faja-cordones.jpg",
+    imageUrl: "/images/faja-cordones-01.jpg",
   },
   {
     name: "Cinto de cuerina con argollas y cadenas",
@@ -104,7 +104,7 @@ const PRODUCTS: SeedProduct[] = [
     price: 14000,
     category: "Cintos",
     stock: 10,
-    imageUrl: "/images/cinto-tachas.jpg",
+    imageUrl: "/images/cinto-tachas-01.jpg",
   },
   {
     name: "Arnés cadenas",
@@ -112,7 +112,7 @@ const PRODUCTS: SeedProduct[] = [
     price: 16000,
     category: "Arneses",
     stock: 20,
-    imageUrl: "/images/arnes-cadenas.jpg",
+    imageUrl: "/images/arnes-cadenas.webp",
   },
   {
     name: "Arnés liguero",
@@ -160,7 +160,15 @@ async function seedProducts() {
       );
     }
 
-    if (await products.findBySlug(slugify(item.name))) {
+    const existingProduct = await products.findBySlug(slugify(item.name));
+    if (existingProduct) {
+      if (process.argv.includes("--update-images")) {
+        await ProductModel.updateOne(
+          { _id: existingProduct.id },
+          { $set: { images: [item.imageUrl] } },
+        );
+        console.log(`  Imágenes actualizadas: ${item.name}`);
+      }
       console.log(`  Ya existe: ${item.name}`);
       continue;
     }

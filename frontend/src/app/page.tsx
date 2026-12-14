@@ -1,4 +1,4 @@
-import ProductGrid from "@/components/ProductGrid";
+import CatalogGrid from "@/components/CatalogGrid";
 
 export default function Home() {
   return (
@@ -25,7 +25,7 @@ export default function Home() {
       </section>
 
       <div id="productos">
-        <ProductGrid />
+        <CatalogGrid />
       </div>
     </main>
   );
