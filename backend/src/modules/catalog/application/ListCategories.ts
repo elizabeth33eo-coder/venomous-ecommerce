@@ -1,5 +1,5 @@
 import { UseCase } from "../../../shared/application/UseCase";
-import { CategoryRepository } from "../../auth/domain/CategoryRepository";
+import { CategoryRepository } from "../domain/CategoryRepository";
 import { CategoryDto, toCategoryDto } from "./dtos";
 
 export class ListCategories implements UseCase<void, CategoryDto[]> {

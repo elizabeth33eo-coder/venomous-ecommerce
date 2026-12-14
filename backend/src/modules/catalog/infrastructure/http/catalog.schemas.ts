@@ -12,6 +12,14 @@ export const listProductsQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
 
+const imageSchema = z
+  .string()
+  .trim()
+  .refine(
+    (v) => v.startsWith("/") || /^https?:\/\//i.test(v),
+    "Cada imagen debe ser una URL o una ruta que empiece con /",
+  );
+
 const productFields = z.object({
   name: z.string().trim().min(1, "El nombre es obligatorio").max(120),
   description: z
@@ -28,7 +36,7 @@ const productFields = z.object({
     .int("El stock debe ser un entero")
     .min(0, "El stock no puede ser negativo"),
   categoryId: objectIdSchema,
-  images: z.array(z.url("Cada imagen debe ser una URL")).default([]),
+  images: z.array(imageSchema).default([]),
 });
 
 export const createProductSchema = productFields;
