@@ -1,6 +1,6 @@
 import { Paginated, toPaginated } from "../../../shared/application/Paginated";
 import { UseCase } from "../../../shared/application/UseCase";
-import { ProductRepository } from "../../auth/domain/ProductRepository";
+import { ProductRepository } from "../domain/ProductRepository";
 import { ProductDto, toProductDto } from "./dtos";
 
 export interface ListProductsInput {

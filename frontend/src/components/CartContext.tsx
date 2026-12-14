@@ -11,7 +11,7 @@ import {
 interface CartItem {
   id: string;
   name: string;
-  priceInCents: number;
+  price: number;
   image?: string;
   quantity: number;
 }
@@ -34,7 +34,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Recuperar el carrito guardado
   useEffect(() => {
     try {
-      const savedCart = localStorage.getItem("venomous-cart-v2");
+      const savedCart = localStorage.getItem("venomous-cart");
 
       if (savedCart) {
         const parsedCart: unknown = JSON.parse(savedCart);
@@ -46,8 +46,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
               typeof item === "object" &&
               typeof item.id === "string" &&
               typeof item.name === "string" &&
-              typeof item.priceInCents === "number" &&
-              Number.isFinite(item.priceInCents) &&
+              typeof item.price === "number" &&
+              Number.isFinite(item.price) &&
               typeof item.quantity === "number" &&
               Number.isInteger(item.quantity) &&
               item.quantity > 0
@@ -68,7 +68,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!hydrated) return;
 
     try {
-      localStorage.setItem("venomous-cart-v2", JSON.stringify(items));
+      localStorage.setItem("venomous-cart", JSON.stringify(items));
     } catch (error) {
       console.error("Error al guardar el carrito:", error);
     }

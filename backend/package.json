@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "tsx watch src/main.ts",
     "build": "tsc",
-    "start": "node dist/main.s",
-    "seed:admin": "tsx src/scripts/seedAdmin.ts"
+    "start": "node dist/main.js",
+    "seed:admin": "tsx src/scripts/seedAdmin.ts",
+    "seed:products": "tsx src/scripts/seedProducts.ts"
   },
   "keywords": [],
   "author": "",

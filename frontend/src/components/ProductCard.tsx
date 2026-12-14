@@ -2,24 +2,30 @@
 
 import { useCart } from "./CartContext";
 import Link from "next/link";
-import { formatPrice, Product } from "@/lib/products";
+import ProductImage from "./ProductImage";
+
+interface ProductCardProps {
+  id: string;
+  name: string;
+  price: number;
+  image: string;
+}
 
 export default function ProductCard({
   id,
   name,
-  priceInCents,
-  images,
-  stock,
-}: Product) {
+  price,
+  image,
+}: ProductCardProps) {
+
   const { addToCart } = useCart();
-  const image = images[0] ?? "https://placehold.co/600x600/111111/FFFFFF?text=VENOMOUS";
 
   return (
     <article className="group">
 
       <Link href={`/productos/${id}`}>
         <div className="aspect-square overflow-hidden bg-neutral-900">
-          <img
+          <ProductImage
             src={image}
             alt={name}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
@@ -30,18 +36,17 @@ export default function ProductCard({
           <h3 className="text-sm font-medium">{name}</h3>
 
           <p className="text-sm text-gray-400">
-            {formatPrice(priceInCents)}
+            ${price.toLocaleString("es-AR")}
           </p>
         </div>
       </Link>
 
       <button
         type="button"
-        disabled={stock === 0}
-        onClick={() => addToCart({ id, name, priceInCents, image })}
+        onClick={() => addToCart({ id, name, price, image })}
         className="mt-4 w-full border border-white py-3 text-sm transition hover:bg-white hover:text-black"
       >
-        {stock === 0 ? "Sin stock" : "Agregar al carrito"}
+        Agregar al carrito
       </button>
 
     </article>

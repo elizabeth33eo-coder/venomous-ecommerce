@@ -5,8 +5,8 @@ import {
   NotFoundError,
 } from "../../../shared/domain/errors/DomainError";
 import { slugify } from "../../../shared/domain/slugify";
-import { CategoryRepository } from "../../auth/domain/CategoryRepository";
-import { ProductRepository } from "../../auth/domain/ProductRepository";
+import { CategoryRepository } from "../domain/CategoryRepository";
+import { ProductRepository } from "../domain/ProductRepository";
 import { CreateProductInput } from "./CreateProduct";
 import { ProductDto, toProductDto } from "./dtos";
 
