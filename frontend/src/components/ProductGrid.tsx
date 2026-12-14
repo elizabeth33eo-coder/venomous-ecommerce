@@ -1,11 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
-import { products } from "@/data/products";
+import {
+  getProductErrorMessage,
+  listProducts,
+  Product,
+} from "@/lib/products";
 
 export default function ProductGrid() {
   const [search, setSearch] = useState("");
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    listProducts()
+      .then((items) => {
+        if (active) setProducts(items);
+      })
+      .catch((loadError: unknown) => {
+        if (active) setError(getProductErrorMessage(loadError));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(search.toLowerCase())
@@ -28,17 +54,27 @@ export default function ProductGrid() {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {filteredProducts.length > 0 ? (
+      {loading ? (
+        <p role="status" className="text-gray-400">
+          Cargando productos...
+        </p>
+      ) : error ? (
+        <p role="alert" className="text-red-400">
+          {error}
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
             <ProductCard key={product.id} {...product} />
           ))
-        ) : (
-          <p className="text-gray-400">
-            No se encontraron productos.
-          </p>
-        )}
-      </div>
+          ) : (
+            <p className="text-gray-400">
+              No se encontraron productos.
+            </p>
+          )}
+        </div>
+      )}
     </section>
   );
 }

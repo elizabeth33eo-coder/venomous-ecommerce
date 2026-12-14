@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCart } from "@/components/CartContext";
+import { formatPrice } from "@/lib/products";
 
 export default function CartPage() {
   const {
@@ -12,16 +13,14 @@ export default function CartPage() {
   } = useCart();
 
   const total = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum, item) => sum + item.priceInCents * item.quantity,
     0
   );
 
   return (
     <main className="mx-auto min-h-screen max-w-7xl px-6 py-16">
 
-      <h1 className="mb-12 text-4xl font-bold tracking-widest">
-        TU CARRITO
-      </h1>
+      <h1 className="mb-12 text-4xl font-bold tracking-widest">TU CARRITO</h1>
 
       {items.length === 0 ? (
         <div className="py-20 text-center">
@@ -59,7 +58,7 @@ export default function CartPage() {
     </h2>
 
     <p className="mt-2 text-sm text-gray-400">
-      ${item.price.toLocaleString("es-AR")}
+      {formatPrice(item.priceInCents)}
     </p>
   </div>
 </div>
@@ -89,7 +88,7 @@ export default function CartPage() {
                 </button>
 
                 <p className="min-w-28 text-right">
-                  ${(item.price * item.quantity).toLocaleString("es-AR")}
+                  {formatPrice(item.priceInCents * item.quantity)}
                 </p>
 
                 <button
@@ -106,9 +105,7 @@ export default function CartPage() {
           <div className="flex justify-between border-t border-white/30 pt-8">
             <h2 className="text-xl font-bold">TOTAL</h2>
 
-            <p className="text-xl font-bold">
-              ${total.toLocaleString("es-AR")}
-            </p>
+            <p className="text-xl font-bold">{formatPrice(total)}</p>
           </div>
 
           <div className="flex flex-wrap gap-4">

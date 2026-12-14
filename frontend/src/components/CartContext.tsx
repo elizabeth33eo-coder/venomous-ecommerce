@@ -9,9 +9,9 @@ import {
 } from "react";
 
 interface CartItem {
-  id: number;
+  id: string;
   name: string;
-  price: number;
+  priceInCents: number;
   image?: string;
   quantity: number;
 }
@@ -20,8 +20,8 @@ interface CartContextType {
   items: CartItem[];
   count: number;
   addToCart: (product: Omit<CartItem, "quantity">) => void;
-  removeFromCart: (id: number) => void;
-  updateQuantity: (id: number, quantity: number) => void;
+  removeFromCart: (id: string) => void;
+  updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
 }
 
@@ -34,7 +34,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Recuperar el carrito guardado
   useEffect(() => {
     try {
-      const savedCart = localStorage.getItem("venomous-cart");
+      const savedCart = localStorage.getItem("venomous-cart-v2");
 
       if (savedCart) {
         const parsedCart: unknown = JSON.parse(savedCart);
@@ -44,10 +44,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
             (item): item is CartItem =>
               item !== null &&
               typeof item === "object" &&
-              Number.isInteger(item.id) &&
+              typeof item.id === "string" &&
               typeof item.name === "string" &&
-              typeof item.price === "number" &&
-              Number.isFinite(item.price) &&
+              typeof item.priceInCents === "number" &&
+              Number.isFinite(item.priceInCents) &&
               typeof item.quantity === "number" &&
               Number.isInteger(item.quantity) &&
               item.quantity > 0
@@ -68,7 +68,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!hydrated) return;
 
     try {
-      localStorage.setItem("venomous-cart", JSON.stringify(items));
+      localStorage.setItem("venomous-cart-v2", JSON.stringify(items));
     } catch (error) {
       console.error("Error al guardar el carrito:", error);
     }
@@ -92,13 +92,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  const removeFromCart = (id: number) => {
+  const removeFromCart = (id: string) => {
     setItems((currentItems) =>
       currentItems.filter((item) => item.id !== id)
     );
   };
 
-  const updateQuantity = (id: number, quantity: number) => {
+  const updateQuantity = (id: string, quantity: number) => {
     if (quantity < 1) return;
 
     setItems((currentItems) =>
