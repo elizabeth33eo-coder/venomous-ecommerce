@@ -1,3 +1,4 @@
+
 import type { AuthFormState } from "@/types/auth";
 
 function validarEmail(email: string): boolean {
@@ -24,15 +25,20 @@ export function validarLogin(
 }
 
 export function validarRegistro(
-  name: string,
+  firstName: string,
+  lastName: string,
   email: string,
   password: string,
   confirmPassword: string
 ): AuthFormState["errors"] {
   const errors: AuthFormState["errors"] = {};
 
-  if (!name.trim()) {
-    errors.name = "El nombre es obligatorio.";
+  if (!firstName.trim()) {
+    errors.firstName = "El nombre es obligatorio.";
+  }
+
+  if (!lastName.trim()) {
+    errors.lastName = "El apellido es obligatorio.";
   }
 
   if (!email.trim()) {
@@ -41,13 +47,11 @@ export function validarRegistro(
     errors.email = "Ingresá un correo electrónico válido.";
   }
 
- if (!password) {
-  errors.password = "La contraseña es obligatoria.";
-} else if (password.length < 8) {
-  errors.password = "La contraseña debe tener al menos 8 caracteres.";
-} else if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
-  errors.password = "Debe incluir al menos una letra y un número.";
-}
+  if (!password) {
+    errors.password = "La contraseña es obligatoria.";
+  } else if (password.length < 8 || password.length > 72) {
+    errors.password = "La contraseña debe tener entre 8 y 72 caracteres.";
+  }
 
   if (!confirmPassword) {
     errors.confirmPassword = "Confirmá tu contraseña.";

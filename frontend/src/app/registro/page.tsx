@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -22,19 +23,37 @@ export default function RegistroPage() {
 
       <form action={formAction}>
         <div>
-          <label htmlFor="name">Nombre completo</label>
+          <label htmlFor="firstName">Nombre</label>
           <input
-            id="name"
-            name="name"
+            id="firstName"
+            name="firstName"
             type="text"
-            autoComplete="name"
+            autoComplete="given-name"
             required
-            aria-invalid={!!state.errors?.name}
-            aria-describedby="name-error"
+            aria-invalid={!!state.errors?.firstName}
+            aria-describedby="firstName-error"
           />
-          {state.errors?.name && (
-            <p id="name-error" role="alert">
-              {state.errors.name}
+          {state.errors?.firstName && (
+            <p id="firstName-error" role="alert">
+              {state.errors.firstName}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="lastName">Apellido</label>
+          <input
+            id="lastName"
+            name="lastName"
+            type="text"
+            autoComplete="family-name"
+            required
+            aria-invalid={!!state.errors?.lastName}
+            aria-describedby="lastName-error"
+          />
+          {state.errors?.lastName && (
+            <p id="lastName-error" role="alert">
+              {state.errors.lastName}
             </p>
           )}
         </div>
