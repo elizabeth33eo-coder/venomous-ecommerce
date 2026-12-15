@@ -23,14 +23,6 @@ export default function Footer() {
           © 2026 VENOMOUS. Todos los derechos reservados.
         </p>
       </div>
-
-      <h2 className="text-xl font-black tracking-[0.3em]">
-        VENOMOUS
-      </h2>
-
-      <p className="mt-3 text-sm text-gray-500">
-        © 2026 VENOMOUS. Todos los derechos reservados.
-      </p>
     </footer>
   );
 }
