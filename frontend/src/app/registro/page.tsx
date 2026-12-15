@@ -17,111 +17,127 @@ export default function RegistroPage() {
   );
 
   return (
-    <main>
-      <h1>Crear cuenta</h1>
-      <p>Registrate para comenzar a comprar en Venomous.</p>
-
-      <form action={formAction}>
-        <div>
-          <label htmlFor="firstName">Nombre</label>
-          <input
-            id="firstName"
-            name="firstName"
-            type="text"
-            autoComplete="given-name"
-            required
-            aria-invalid={!!state.errors?.firstName}
-            aria-describedby="firstName-error"
-          />
-          {state.errors?.firstName && (
-            <p id="firstName-error" role="alert">
-              {state.errors.firstName}
-            </p>
-          )}
+    <main className="flex min-h-screen items-center justify-center bg-black px-4 py-10 text-white">
+      <section className="w-full max-w-md space-y-6 rounded-lg border border-white/20 p-8">
+        <div className="space-y-2 text-center">
+          <h1 className="text-3xl font-bold">Crear cuenta</h1>
+          <p>Registrate para comenzar a comprar en Venomous.</p>
         </div>
 
-        <div>
-          <label htmlFor="lastName">Apellido</label>
-          <input
-            id="lastName"
-            name="lastName"
-            type="text"
-            autoComplete="family-name"
-            required
-            aria-invalid={!!state.errors?.lastName}
-            aria-describedby="lastName-error"
-          />
-          {state.errors?.lastName && (
-            <p id="lastName-error" role="alert">
-              {state.errors.lastName}
-            </p>
-          )}
-        </div>
+        <form action={formAction} className="space-y-4">
+          <div className="space-y-2">
+            <label htmlFor="firstName">Nombre</label>
+            <input
+              id="firstName"
+              name="firstName"
+              type="text"
+              autoComplete="given-name"
+              required
+              aria-invalid={!!state.errors?.firstName}
+              aria-describedby="firstName-error"
+              className="w-full rounded border border-white/30 bg-transparent p-3 text-white"
+            />
+            {state.errors?.firstName && (
+              <p id="firstName-error" role="alert">
+                {state.errors.firstName}
+              </p>
+            )}
+          </div>
 
-        <div>
-          <label htmlFor="email">Correo electrónico</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            aria-invalid={!!state.errors?.email}
-            aria-describedby="email-error"
-          />
-          {state.errors?.email && (
-            <p id="email-error" role="alert">
-              {state.errors.email}
-            </p>
-          )}
-        </div>
+          <div className="space-y-2">
+            <label htmlFor="lastName">Apellido</label>
+            <input
+              id="lastName"
+              name="lastName"
+              type="text"
+              autoComplete="family-name"
+              required
+              aria-invalid={!!state.errors?.lastName}
+              aria-describedby="lastName-error"
+              className="w-full rounded border border-white/30 bg-transparent p-3 text-white"
+            />
+            {state.errors?.lastName && (
+              <p id="lastName-error" role="alert">
+                {state.errors.lastName}
+              </p>
+            )}
+          </div>
 
-        <div>
-          <label htmlFor="password">Contraseña</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="new-password"
-            required
-            aria-invalid={!!state.errors?.password}
-            aria-describedby="password-error"
-          />
-          {state.errors?.password && (
-            <p id="password-error" role="alert">
-              {state.errors.password}
-            </p>
-          )}
-        </div>
+          <div className="space-y-2">
+            <label htmlFor="email">Correo electrónico</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              aria-invalid={!!state.errors?.email}
+              aria-describedby="email-error"
+              className="w-full rounded border border-white/30 bg-transparent p-3 text-white"
+            />
+            {state.errors?.email && (
+              <p id="email-error" role="alert">
+                {state.errors.email}
+              </p>
+            )}
+          </div>
 
-        <div>
-          <label htmlFor="confirmPassword">Confirmar contraseña</label>
-          <input
-            id="confirmPassword"
-            name="confirmPassword"
-            type="password"
-            autoComplete="new-password"
-            required
-            aria-invalid={!!state.errors?.confirmPassword}
-            aria-describedby="confirmPassword-error"
-          />
-          {state.errors?.confirmPassword && (
-            <p id="confirmPassword-error" role="alert">
-              {state.errors.confirmPassword}
-            </p>
-          )}
-        </div>
+          <div className="space-y-2">
+            <label htmlFor="password">Contraseña</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              required
+              aria-invalid={!!state.errors?.password}
+              aria-describedby="password-error"
+              className="w-full rounded border border-white/30 bg-transparent p-3 text-white"
+            />
+            {state.errors?.password && (
+              <p id="password-error" role="alert">
+                {state.errors.password}
+              </p>
+            )}
+          </div>
 
-        <button type="submit" disabled={pending}>
-          {pending ? "Registrando..." : "Crear cuenta"}
-        </button>
+          <div className="space-y-2">
+            <label htmlFor="confirmPassword">Confirmar contraseña</label>
+            <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
+              autoComplete="new-password"
+              required
+              aria-invalid={!!state.errors?.confirmPassword}
+              aria-describedby="confirmPassword-error"
+              className="w-full rounded border border-white/30 bg-transparent p-3 text-white"
+            />
+            {state.errors?.confirmPassword && (
+              <p id="confirmPassword-error" role="alert">
+                {state.errors.confirmPassword}
+              </p>
+            )}
+          </div>
 
-        {state.message && <p role="status">{state.message}</p>}
-      </form>
+          <button
+            type="submit"
+            disabled={pending}
+            className="w-full rounded bg-white p-3 font-semibold text-black disabled:opacity-50"
+          >
+            {pending ? "Registrando..." : "Crear cuenta"}
+          </button>
 
-      <p>
-        ¿Ya tenés cuenta? <Link href="/login">Iniciar sesión</Link>
-      </p>
+          {state.message && <p role="status">{state.message}</p>}
+        </form>
+
+        <p className="text-center">
+          ¿Ya tenés cuenta?{" "}
+          <Link href="/login" className="underline">
+            Iniciar sesión
+          </Link>
+        </p>
+      </section>
     </main>
   );
 }

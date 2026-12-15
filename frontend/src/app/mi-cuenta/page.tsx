@@ -1,9 +1,10 @@
 
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { obtenerUsuario } from "@/lib/sesion";
 import { cerrarSesion } from "./actions";
 
-export default async function MiCuentaPage() {
+async function MiCuentaContenido() {
   const usuario = await obtenerUsuario();
 
   if (!usuario) {
@@ -29,5 +30,13 @@ export default async function MiCuentaPage() {
         <button type="submit">Cerrar sesión</button>
       </form>
     </main>
+  );
+}
+
+export default function MiCuentaPage() {
+  return (
+    <Suspense fallback={<main>Cargando tu cuenta...</main>}>
+      <MiCuentaContenido />
+    </Suspense>
   );
 }

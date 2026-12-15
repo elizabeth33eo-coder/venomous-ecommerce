@@ -58,11 +58,11 @@ export async function registrarUsuario(
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-  return {
-    message:
-      data?.error?.message ?? "No se pudo crear la cuenta. Intentá nuevamente.",
-  };
-}
+    return {
+      message:
+        data?.error?.message ?? "No se pudo crear la cuenta. Intentá nuevamente.",
+    };
+  }
 
   if (!data?.token) {
     return {
