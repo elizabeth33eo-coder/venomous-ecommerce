@@ -1,32 +1,64 @@
 import ProductGrid from "@/components/ProductGrid";
+import Link from "next/link";
+import { Metal_Mania } from "next/font/google";
+
+const gothic = Metal_Mania({
+  weight: "400",
+  subsets: ["latin"],
+});
 
 export default function Home() {
   return (
-    <main>
-      <section className="flex min-h-[450px] flex-col items-center justify-center px-6 text-center">
-        <p className="mb-5 text-xs tracking-[0.5em] text-gray-400">
-          BIENVENIDO/A A VENOMOUS 🤍
-        </p>
+    <main className="min-h-screen bg-black text-white">
 
-        <h1 className="text-5xl font-black tracking-[0.15em] sm:text-7xl">
-          VENOMOUS
-        </h1>
+      {/* HERO SECTION */}
 
-        <p className="mt-6 max-w-md text-sm leading-7 text-gray-400">
-          Descubrí nuestra colección y encontrá lo que estás buscando.
-        </p>
+      <section className="relative flex min-h-[540px] flex-col justify-center overflow-hidden border-b border-white/15 px-6 py-24 sm:min-h-[620px] sm:px-12 lg:px-20">
 
-        <a
-          href="#productos"
-          className="mt-8 border border-white px-10 py-4 text-xs tracking-widest transition hover:bg-white hover:text-black"
-        >
-          EXPLORAR
-        </a>
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center text-center">
+
+          <h1
+            className={`${gothic.className} text-7xl sm:text-8xl lg:text-[110px]`}
+          >
+            VENOMOUS
+          </h1>
+
+          <div className="mt-8 max-w-lg sm:mt-10">
+
+            <p className="mt-5 text-sm leading-7 text-gray-500 sm:text-base">
+              Una identidad propia.
+              Descubrí nuestra colección.
+            </p>
+
+          </div>
+
+          <Link
+            href="/productos"
+            className="mt-10 inline-flex items-center gap-5 border border-white/60 px-8 py-4 text-[10px] tracking-[0.3em] transition duration-300 hover:bg-white hover:text-black sm:mt-12 sm:px-10"
+          >
+            EXPLORAR COLECCIÓN
+
+            <span aria-hidden="true">→</span>
+          </Link>
+
+        </div>
+
+        {/* REFERENCIA EDITORIAL */}
+
+        <div className="absolute bottom-8 right-6 hidden sm:block lg:right-12">
+          <p className="text-[9px] tracking-[0.35em] text-gray-600">
+            VENOMOUS — COLECCIÓN
+          </p>
+        </div>
+
       </section>
 
-      <div id="productos">
+      {/* PRODUCTOS */}
+
+      <div id="productos" className="scroll-mt-10">
         <ProductGrid />
       </div>
+
     </main>
   );
 }
