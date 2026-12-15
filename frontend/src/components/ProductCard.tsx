@@ -2,9 +2,10 @@
 
 import { useCart } from "./CartContext";
 import Link from "next/link";
+import ProductImage from "./ProductImage";
 
 interface ProductCardProps {
-  id: number;
+  id: string;
   name: string;
   price: number;
   image: string;
@@ -24,7 +25,7 @@ export default function ProductCard({
 
       <Link href={`/productos/${id}`}>
         <div className="aspect-square overflow-hidden bg-neutral-900">
-          <img
+          <ProductImage
             src={image}
             alt={name}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"

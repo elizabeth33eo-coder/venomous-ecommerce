@@ -1,17 +1,11 @@
-"use client";
-
-import { useParams } from "next/navigation";
 import Link from "next/link";
-import { products } from "@/data/products";
-import { useCart } from "@/components/CartContext";
+import { getProduct } from "@/lib/catalog";
+import AddToCartButton from "@/components/AddToCartButton";
+import ProductImage from "@/components/ProductImage";
 
-export default function ProductDetailPage() {
-  const params = useParams<{ id: string }>();
-  const { addToCart } = useCart();
-
-  const product = products.find(
-    (item) => item.id === Number(params.id)
-  );
+export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = await getProduct(id);
 
   if (!product) {
     return (
@@ -31,7 +25,7 @@ export default function ProductDetailPage() {
   return (
     <main className="mx-auto grid min-h-screen max-w-7xl grid-cols-1 items-center gap-12 px-6 py-16 md:grid-cols-2">
       <div className="overflow-hidden bg-neutral-900">
-        <img
+        <ProductImage
           src={product.image}
           alt={product.name}
           className="h-full w-full object-cover"
@@ -55,19 +49,7 @@ export default function ProductDetailPage() {
           {product.description}
         </p>
 
-        <button
-          onClick={() =>
-           addToCart({
-  id: product.id,
-  name: product.name,
-  price: product.price,
-  image: product.image,
-})
-          }
-          className="mt-10 w-full border border-white px-8 py-4 text-sm tracking-widest transition hover:bg-white hover:text-black"
-        >
-          AGREGAR AL CARRITO
-        </button>
+        <AddToCartButton product={product} />
 
         <Link
           href="/productos"

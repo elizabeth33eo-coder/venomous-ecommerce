@@ -1,4 +1,4 @@
-import ProductGrid from "@/components/ProductGrid";
+import CatalogGrid from "@/components/CatalogGrid";
 
 export default function ProductosPage() {
   return (
@@ -13,7 +13,7 @@ export default function ProductosPage() {
         </p>
       </div>
 
-      <ProductGrid />
+      <CatalogGrid />
     </main>
   );
 }

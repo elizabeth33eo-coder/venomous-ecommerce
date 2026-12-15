@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ProductImage from "@/components/ProductImage";
 import { useCart } from "@/components/CartContext";
 
 export default function CartPage() {
@@ -46,8 +47,8 @@ export default function CartPage() {
             >
               <div className="flex items-center gap-5">
   <div className="h-24 w-24 shrink-0 overflow-hidden bg-neutral-900">
-    <img
-      src={item.image || "https://placehold.co/300x300/111111/FFFFFF?text=VENOMOUS"}
+    <ProductImage
+      src={item.image}
       alt={item.name}
       className="h-full w-full object-cover"
     />

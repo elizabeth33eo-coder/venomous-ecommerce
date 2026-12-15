@@ -1,6 +1,6 @@
 import { UseCase } from "../../../shared/application/UseCase";
 import { NotFoundError } from "../../../shared/domain/errors/DomainError";
-import { ProductRepository } from "../../auth/domain/ProductRepository";
+import { ProductRepository } from "../domain/ProductRepository";
 import { ProductDto, toProductDto } from "./dtos";
 
 export class GetProduct implements UseCase<{ id: string }, ProductDto> {

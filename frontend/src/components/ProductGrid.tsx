@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import ProductCard from "./ProductCard";
-import { products } from "@/data/products";
+import type { Product } from "@/lib/catalog";
 
-export default function ProductGrid() {
+export default function ProductGrid({ products }: { products: Product[] }) {
   const [search, setSearch] = useState("");
 
   const filteredProducts = products.filter((product) =>
