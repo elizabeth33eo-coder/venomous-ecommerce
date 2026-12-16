@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-const BASE_URL = process.env.API_URL || "http://localhost:3000";
+const BASE_URL = process.env.API_URL ?? "http://localhost:3000/api";
 
 export async function apiFetch<T = any>(
   endpoint: string,
@@ -11,7 +11,7 @@ export async function apiFetch<T = any>(
   const token = cookieStore.get("token")?.value;
 
   // Asegura que el endpoint empiece con /api
-  const path = endpoint.startsWith("/api") ? endpoint : `/api${endpoint}`;
+  const path = endpoint.startsWith("/api") ? endpoint.slice(4) : endpoint;
 
   // Detecta si usaste la forma vieja ("POST", body) o la nueva ({ method, headers, body })
   const isOldSignature = typeof methodOrOptions === "string";
