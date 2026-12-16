@@ -3,6 +3,8 @@ import { getProduct } from "@/lib/catalog";
 import AddToCartButton from "@/components/AddToCartButton";
 import ProductImage from "@/components/ProductImage";
 
+export const instant = false;
+
 export default async function ProductDetailPage({
   params,
 }: {

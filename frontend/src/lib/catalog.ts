@@ -36,11 +36,45 @@ export async function listProducts(): Promise<Product[]> {
       signal: AbortSignal.timeout(10000),
     });
     if (!response.ok) throw new Error("No se pudieron cargar los productos.");
-    const result: { data: ApiProduct[]; totalPages: number } = await response.json();
+    const result: { data: ApiProduct[]; totalPages: number } =
+      await response.json();
     products.push(...result.data.map(mapProduct));
     totalPages = result.totalPages;
     page++;
   } while (page <= totalPages);
+  return products;
+}
+
+export async function listFilteredProducts(
+  categoryId?: string,
+  q?: string
+): Promise<Product[]> {
+  const products: Product[] = [];
+  let page = 1;
+  let totalPages = 1;
+
+  do {
+    const params = new URLSearchParams({
+      page: String(page),
+      limit: "50",
+    });
+    if (categoryId) params.set("categoryId", categoryId);
+    if (q) params.set("q", q);
+
+    const response = await fetch(`${apiUrl}/products?${params.toString()}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    });
+
+    if (!response.ok) throw new Error("No se pudieron cargar los productos.");
+
+    const result: { data: ApiProduct[]; totalPages: number } =
+      await response.json();
+    products.push(...result.data.map(mapProduct));
+    totalPages = result.totalPages;
+    page++;
+  } while (page <= totalPages);
+
   return products;
 }
 
