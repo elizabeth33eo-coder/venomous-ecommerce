@@ -24,7 +24,7 @@ interface ApiErrorResponse {
   };
 }
 
-const api = axios.create({ baseURL: "/api" });
+const api = axios.create({ baseURL: process.env.API_URL ?? "http://localhost:3000/api" });
 
 export async function listProducts(): Promise<Product[]> {
   const response = await api.get<PaginatedResponse<Product>>("/products", {
