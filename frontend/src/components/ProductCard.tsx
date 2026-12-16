@@ -17,12 +17,10 @@ export default function ProductCard({
   price,
   image,
 }: ProductCardProps) {
-
   const { addToCart } = useCart();
 
   return (
     <article className="group">
-
       <Link href={`/productos/${id}`}>
         <div className="aspect-square overflow-hidden bg-neutral-900">
           <ProductImage
@@ -43,12 +41,13 @@ export default function ProductCard({
 
       <button
         type="button"
-        onClick={() => addToCart({ id, name, price, image })}
+        onClick={() =>
+          addToCart({ id, name, priceInCents: price, price, image })
+        }
         className="mt-4 w-full border border-white py-3 text-sm transition hover:bg-white hover:text-black"
       >
         Agregar al carrito
       </button>
-
     </article>
   );
 }

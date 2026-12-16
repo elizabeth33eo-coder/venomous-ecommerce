@@ -3,7 +3,11 @@ import { getProduct } from "@/lib/catalog";
 import AddToCartButton from "@/components/AddToCartButton";
 import ProductImage from "@/components/ProductImage";
 
-export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
   const product = await getProduct(id);
 
@@ -37,19 +41,25 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           VENOMOUS COLLECTION
         </p>
 
-        <h1 className="text-4xl font-bold tracking-wider">
-          {product.name}
-        </h1>
+        <h1 className="text-4xl font-bold tracking-wider">{product.name}</h1>
 
         <p className="mt-6 text-2xl">
           ${product.price.toLocaleString("es-AR")}
         </p>
 
-        <p className="mt-8 leading-8 text-gray-400">
-          {product.description}
-        </p>
+        <p className="mt-8 leading-8 text-gray-400">{product.description}</p>
 
-        <AddToCartButton product={product} />
+        <AddToCartButton
+          product={{
+            id: product.id,
+            name: product.name,
+            description: product.description,
+            priceInCents: product.price,
+            stock: 1,
+            images: product.image ? [product.image] : [],
+            categoryId: "",
+          }}
+        />
 
         <Link
           href="/productos"
