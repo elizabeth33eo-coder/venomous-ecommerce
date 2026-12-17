@@ -1,4 +1,3 @@
-
 import { cookies } from "next/headers";
 import { apiFetch } from "@/lib/api";
 
@@ -19,17 +18,7 @@ export async function obtenerUsuario(): Promise<Usuario | null> {
   }
 
   try {
-    const response = await apiFetch("/api/auth/me", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
-    if (!response.ok) {
-  return null;
-}
-
-    return (await response.json()) as Usuario;
+    return await apiFetch<Usuario>("/api/auth/me");
   } catch {
     return null;
   }

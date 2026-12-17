@@ -39,7 +39,7 @@ export default function Navbar() {
             <CategoriesMenu />
           </Suspense>
 
-          <Link href="/login" className="transition hover:text-white/70">
+          <Link href="/mi-cuenta" className="transition hover:text-white/70">
             Mi cuenta
           </Link>
         </div>

@@ -2,6 +2,9 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api";
+import LogoutButton from "@/components/LogoutButton";
+
+export const instant = false;
 
 interface UserMe {
   id: string;
@@ -68,7 +71,9 @@ export default async function AdminLayout({
           </nav>
         </div>
 
-        <div className="pt-6 border-t border-zinc-800 mt-6">
+        <div className="pt-6 border-t border-zinc-800 mt-6 flex flex-col gap-4">
+          <LogoutButton />
+
           <Link
             href="/"
             className="text-xs text-zinc-400 hover:text-white transition"

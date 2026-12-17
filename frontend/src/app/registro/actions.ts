@@ -1,4 +1,3 @@
-
 "use server";
 
 import { cookies } from "next/headers";
@@ -6,6 +5,17 @@ import { redirect } from "next/navigation";
 import type { AuthFormState } from "@/types/auth";
 import { validarRegistro } from "@/lib/validaciones";
 import { apiFetch } from "@/lib/api";
+
+interface AuthResponse {
+  token: string;
+  user: {
+    id: string;
+    email: string;
+    firstName: string;
+    lastName: string;
+    role: "customer" | "admin";
+  };
+}
 
 export async function registrarUsuario(
   _prevState: AuthFormState,
@@ -34,14 +44,11 @@ export async function registrarUsuario(
     };
   }
 
-  let response: Response;
+  let data: AuthResponse;
 
   try {
-    response = await apiFetch("/api/auth/register", {
+    data = await apiFetch<AuthResponse>("/api/auth/register", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
       body: JSON.stringify({
         firstName,
         lastName,
@@ -49,18 +56,12 @@ export async function registrarUsuario(
         password,
       }),
     });
-  } catch {
-    return {
-      message: "No se pudo conectar con el servidor. Intentá nuevamente.",
-    };
-  }
-
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
+  } catch (error) {
     return {
       message:
-        data?.error?.message ?? "No se pudo crear la cuenta. Intentá nuevamente.",
+        error instanceof Error
+          ? error.message
+          : "No se pudo crear la cuenta. Intentá nuevamente.",
     };
   }
 
