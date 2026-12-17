@@ -24,6 +24,35 @@ export class MongoCategoryRepository implements CategoryRepository {
     return (await CategoryModel.exists({ slug })) !== null;
   }
 
+  async findBySlug(slug: string): Promise<Category | null> {
+    const doc = await CategoryModel.findOne({ slug }).lean<CategoryDocument>();
+    return doc ? CategoryMapper.toDomain(doc) : null;
+  }
+
+  async update(
+    id: string,
+    data: { name: string; slug: string },
+  ): Promise<Category | null> {
+    if (!Types.ObjectId.isValid(id)) return null;
+    try {
+      const doc = await CategoryModel.findByIdAndUpdate(id, data, {
+        new: true,
+        runValidators: true,
+      }).lean<CategoryDocument>();
+      return doc ? CategoryMapper.toDomain(doc) : null;
+    } catch (error) {
+      if (isDuplicateKeyError(error))
+        throw new ConflictError("La categoría ya existe");
+      throw error;
+    }
+  }
+
+  async delete(id: string): Promise<boolean> {
+    if (!Types.ObjectId.isValid(id)) return false;
+    const result = await CategoryModel.deleteOne({ _id: id });
+    return result.deletedCount > 0;
+  }
+
   async create(data: { name: string; slug: string }): Promise<Category> {
     try {
       const doc = await CategoryModel.create(data);

@@ -24,6 +24,22 @@ export function createCategoryRouter(
     validate(createCategorySchema),
     controller.create,
   );
+  router.get("/:id", validate(idParamsSchema, "params"), controller.getOne);
+  router.put(
+    "/:id",
+    authenticate,
+    requireAdmin,
+    validate(idParamsSchema, "params"),
+    validate(createCategorySchema),
+    controller.update,
+  );
+  router.delete(
+    "/:id",
+    authenticate,
+    requireAdmin,
+    validate(idParamsSchema, "params"),
+    controller.remove,
+  );
   return router;
 }
 

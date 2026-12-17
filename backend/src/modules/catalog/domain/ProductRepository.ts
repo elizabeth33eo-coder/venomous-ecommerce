@@ -26,4 +26,5 @@ export interface ProductRepository {
   create(data: ProductData): Promise<Product>;
   update(id: string, data: ProductData): Promise<Product | null>;
   deactivate(id: string): Promise<boolean>;
+  existsByCategoryId(categoryId: string): Promise<boolean>;
 }
