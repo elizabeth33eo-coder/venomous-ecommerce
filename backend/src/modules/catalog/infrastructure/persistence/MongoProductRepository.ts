@@ -76,4 +76,8 @@ export class MongoProductRepository implements ProductRepository {
     );
     return result.matchedCount > 0;
   }
+  async existsByCategoryId(categoryId: string): Promise<boolean> {
+    if (!Types.ObjectId.isValid(categoryId)) return false;
+    return (await ProductModel.exists({ categoryId })) !== null;
+  }
 }

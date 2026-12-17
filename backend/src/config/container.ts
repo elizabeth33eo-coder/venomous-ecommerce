@@ -16,6 +16,9 @@ import { GetProduct } from "../modules/catalog/application/GetProduct";
 import { ListCategories } from "../modules/catalog/application/ListCategories";
 import { ListProducts } from "../modules/catalog/application/ListProducts";
 import { UpdateProduct } from "../modules/catalog/application/UpdateProduct";
+import { GetCategory } from "../modules/catalog/application/GetCategory";
+import { UpdateCategory } from "../modules/catalog/application/UpdateCategory";
+import { DeleteCategory } from "../modules/catalog/application/DeleteCategory";
 import {
   createCategoryRouter,
   createProductRouter,
@@ -50,7 +53,11 @@ export function buildContainer() {
   const categoryController = new CategoryController(
     new ListCategories(categoryRepository),
     new CreateCategory(categoryRepository),
+    new GetCategory(categoryRepository),
+    new UpdateCategory(categoryRepository),
+    new DeleteCategory(categoryRepository, productRepository),
   );
+
   const productController = new ProductController(
     new ListProducts(productRepository),
     new GetProduct(productRepository),
