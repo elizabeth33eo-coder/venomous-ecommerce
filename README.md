@@ -34,12 +34,12 @@ cd backend
 npm install
 ```
 
-2. Crear un archivo `.env` en la raíz de `backend/` y completar las variables:
+2.  Crear un archivo `.env` en la raíz de `backend/` (se puede copiar de `.env.example`) y completar las variables. Los valores reales se piden al equipo :
 
-```env
+```
 PORT=3000
-MONGODB_URI=mongodb+srv://alariel739_db_user:zY4IlEmiJFgd1CnM@cluster0.k1yyicm.mongodb.net/venomous-api?retryWrites=true&w=majority
-JWT_SECRET=336ee1093f2a678bc6c13ed195a772fc1424a3e77905ca3ca5f4ca74b9f8e87f
+MONGODB_URI=mongodb+srv://<usuario>:<contraseña>@<cluster>.mongodb.net/<base>?retryWrites=true&w=majority
+JWT_SECRET=<texto largo y aleatorio, de 32 caracteres o más>
 JWT_EXPIRES_IN=1d
 ```
 
