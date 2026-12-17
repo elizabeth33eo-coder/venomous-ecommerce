@@ -2,6 +2,8 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { createProductAction } from "@/app/actions/products/createProductAction";
 
+export const instant = false;
+
 interface Category {
   id: string;
   name: string;
@@ -103,7 +105,7 @@ export default async function NewProductPage() {
             URL de imagen (opcional)
           </label>
           <input
-            type="url"
+            type="text"
             name="image"
             placeholder="https://..."
             className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white"

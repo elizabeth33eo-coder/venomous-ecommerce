@@ -2,6 +2,8 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { deleteProductAction } from "@/app/actions/products/deleteProductAction";
 
+export const instant = false;
+
 interface Product {
   id: string;
   name: string;

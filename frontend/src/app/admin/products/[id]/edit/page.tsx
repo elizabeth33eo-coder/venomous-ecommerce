@@ -2,6 +2,8 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { updateProductAction } from "@/app/actions/products/updateProductAction";
 
+export const instant = false;
+
 interface Product {
   id: string;
   name: string;
@@ -127,7 +129,7 @@ export default async function EditProductPage({
             URL de imagen (opcional)
           </label>
           <input
-            type="url"
+            type="text"
             name="image"
             defaultValue={product.images?.[0] || ""}
             placeholder="https://..."

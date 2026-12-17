@@ -42,7 +42,13 @@ export default function ProductCard({
       <button
         type="button"
         onClick={() =>
-          addToCart({ id, name, priceInCents: price, price, image })
+          addToCart({
+            id,
+            name,
+            priceInCents: Math.round(price * 100),
+            price,
+            image,
+          })
         }
         className="mt-4 w-full border border-white py-3 text-sm transition hover:bg-white hover:text-black"
       >
